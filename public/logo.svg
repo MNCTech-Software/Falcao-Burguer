@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27272A"/>
+      <stop offset="100%" stop-color="#111113"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="112" y1="96" x2="400" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="bunGrad" x1="140" y1="220" x2="372" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F27D16"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo escuro minimalista -->
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+
+  <!-- Moldura circular interna sutil -->
+  <circle cx="256" cy="256" r="218" stroke="#F27D16" stroke-opacity="0.35" stroke-width="6"/>
+  <circle cx="256" cy="256" r="200" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
+
+  <!-- Asas estilizadas de Falcão (topo) -->
+  <path
+    d="M84 184 C122 142 174 132 222 154 L256 122 L290 154 C338 132 390 142 428 184 C382 178 348 186 318 206 C302 186 280 176 256 176 C232 176 210 186 194 206 C164 186 130 178 84 184 Z"
+    fill="url(#amberGrad)"
+  />
+  <!-- Cabeça geométrica minimalista do falcão ao centro -->
+  <path
+    d="M256 106 L276 144 L256 164 L236 144 Z"
+    fill="#FFFFFF"
+  />
+  <path
+    d="M256 132 L267 146 L256 156 L245 146 Z"
+    fill="#18181B"
+  />
+
+  <!-- Hambúrguer Artesanal Minimalista -->
+  <!-- Pão superior -->
+  <path
+    d="M148 274 C148 224 196 196 256 196 C316 196 364 224 364 274 C364 282 358 288 350 288 L162 288 C154 288 148 282 148 274 Z"
+    fill="url(#bunGrad)"
+  />
+  <!-- Sementes de gergelim minimalistas -->
+  <ellipse cx="212" cy="232" rx="10" ry="5" transform="rotate(-18 212 232)" fill="#FEF3C7" fill-opacity="0.9"/>
+  <ellipse cx="256" cy="222" rx="11" ry="5" fill="#FEF3C7" fill-opacity="0.9"/>
+  <ellipse cx="300" cy="232" rx="10" ry="5" transform="rotate(18 300 232)" fill="#FEF3C7" fill-opacity="0.9"/>
+
+  <!-- Carne artesanal na chapa (branco + contorno escuro para contraste forte) -->
+  <rect x="136" y="316" width="240" height="36" rx="18" fill="#FFFFFF"/>
+  <rect x="148" y="325" width="216" height="18" rx="9" fill="#18181B"/>
+
+  <!-- Queijo derretido sobre a carne (acento dourado) -->
+  <path
+    d="M140 296 H372 C376 296 378 300 376 304 L368 314 H322 L302 334 L282 314 H232 L212 336 L192 314 H144 L136 304 C134 300 136 296 140 296 Z"
+    fill="#FACC15"
+  />
+
+  <!-- Pão inferior -->
+  <path
+    d="M154 368 H358 C362 368 364 372 364 376 C364 396 346 408 320 408 H192 C166 408 148 396 148 376 C148 372 150 368 154 368 Z"
+    fill="url(#amberGrad)"
+  />
+</svg>

@@ -1,0 +1,66 @@
+// Prisma Schema — Falcão Burguer (Cardápio Digital Retirada no Local)
+// Desenvolvimento local: SQLite ("file:./dev.db")
+// Produção (Neon PostgreSQL): altere provider para "postgresql" e configure DATABASE_URL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model StoreConfig {
+  id              Int     @id @default(1)
+  name            String  @default("Falcão Burguer")
+  whatsappNumber  String  @default("5581999999999")
+  address         String  @default("Av. Boa Viagem, 1450 - Trailer ao lado da Praça")
+  openingHours    String  @default("Ter a Dom • 18h30 às 23h30")
+  isOpen          Boolean @default(true)
+  prepTimeMinutes Int     @default(25)
+  adminPin        String  @default("1234")
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String
+  order    Int       @default(0)
+  active   Boolean   @default(true)
+  products Product[]
+}
+
+model Product {
+  id                   String   @id @default(cuid())
+  name                 String
+  description          String
+  price                Float
+  imageUrl             String
+  isAvailable          Boolean  @default(true)
+  isFeatured           Boolean  @default(false)
+  categoryId           String
+  category             Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  removableIngredients String   @default("[]")
+}
+
+model Addon {
+  id          String  @id @default(cuid())
+  name        String
+  price       Float
+  isAvailable Boolean @default(true)
+}
+
+model Order {
+  id            String   @id @default(cuid())
+  orderNumber   Int      @unique
+  customerName  String
+  customerPhone String
+  pickupType    String   // "ASAP" | "SCHEDULED"
+  scheduledTime String?
+  paymentMethod String   // "PIX" | "CARD" | "CASH"
+  changeFor     Float?
+  itemsJson     String
+  totalAmount   Float
+  status        String   @default("NEW") // "NEW" | "PREPARING" | "READY" | "DELIVERED" | "CANCELED"
+  createdAt     DateTime @default(now())
+}

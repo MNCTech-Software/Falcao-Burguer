@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #F27D16;
+  --color-brand-hover: #EA580C;
+  --color-graphite: #2B2B2B;
+  --color-graphite-dark: #18181B;
+  --color-gold: #FACC15;
+  --color-surface: #F8FAFC;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #F8FAFC;
+  color: #18181B;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Esconde barra de rolagem horizontal mantendo scroll suave por toque */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Regras de impressão para a Placa QR Code do Balcão (A5/A6) */
+@media print {
+  @page {
+    size: A5 portrait;
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-poster {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 9999 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+}
